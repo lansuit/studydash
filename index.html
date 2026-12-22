@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyDash · 学习仪表盘</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>StudyDash</h1>
+    <div class="top-stats">
+      <span>🔥 连续 <b id="stat-streak">0</b> 天</span>
+      <span>🍅 今日 <b id="stat-today">0</b> 个</span>
+      <span>⏱ 本周 <b id="stat-week">0</b> 分钟</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-export" class="btn ghost">导出</button>
+      <button id="btn-import" class="btn ghost">导入</button>
+      <input id="file-import" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card timer-card">
+      <h2>番茄专注</h2>
+      <div class="timer-ring">
+        <canvas id="ring" width="260" height="260"></canvas>
+        <div class="timer-readout">
+          <span id="timer-mode">专注</span>
+          <span id="timer-clock">25:00</span>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button id="btn-start" class="btn">开始</button>
+        <button id="btn-pause" class="btn ghost" disabled>暂停</button>
+        <button id="btn-reset" class="btn ghost">重置</button>
+      </div>
+      <p class="timer-note" id="timer-note">按空格键开始 / 暂停</p>
+      <div class="cycle-dots" id="cycle-dots" aria-label="本轮进度"></div>
+    </section>
+
+    <section class="card tasks-card">
+      <h2>任务清单</h2>
+      <form id="task-form" class="task-form">
+        <input id="task-input" placeholder="要做的事……" autocomplete="off" />
+        <select id="task-priority">
+          <option value="1">低</option>
+          <option value="2" selected>中</option>
+          <option value="3">高</option>
+        </select>
+        <select id="task-sort">
+          <option value="created">按创建</option>
+          <option value="priority">按优先级</option>
+          <option value="due">按截止日</option>
+          <option value="alpha">按字母</option>
+        </select>
+        <button class="btn" type="submit">添加</button>
+      </form>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="task-empty" class="empty">还没有任务，加一个吧</p>
+    </section>
+
+    <section class="card stats-card">
+      <h2>近 14 天</h2>
+      <canvas id="chart-bars" width="360" height="200"></canvas>
+      <h2>时间段分布</h2>
+      <canvas id="chart-heat" width="360" height="120"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">数据保存在本机浏览器（localStorage），刷新不丢。</footer>
+
+  <!-- 注意：必须按这个顺序加载：store → timer → tasks → charts → app -->
+  <script src="src/store.js"></script>
+  <script src="src/timer.js"></script>
+  <script src="src/tasks.js"></script>
+  <script src="src/charts.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
